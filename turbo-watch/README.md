@@ -1,6 +1,6 @@
 # Privacy Policy — TurboWatch
 
-**Last updated:** 25 September 2026
+**Last updated:** 31 December 2026
 
 ## The short version
 
@@ -18,6 +18,11 @@ TurboWatch locally processes the following information only to provide its visib
   `www.example.com`) so each tab gets its site or domain rule. The URL, path, query string, page
   title, and visit time are not logged or stored. Only a hostname you deliberately add, pin, or
   block becomes a saved setting.
+- **Videos opened from your computer.** This is off unless you turn on **Allow access to file URLs**
+  for TurboWatch in Chrome. With it on, TurboWatch runs in files you open in Chrome
+  (`file://` addresses) and controls their videos in the same way. It uses the address only to
+  recognise a local file. File names, folder paths, and file contents are not logged, stored, or
+  transmitted.
 - **HTML5 video elements.** The content script finds `<video>` elements, including videos in
   frames and in Shadow DOM web components (open or closed; closed ones are reached through
   Chrome's `chrome.dom.openOrClosedShadowRoot`, which needs no additional permission), and reads
@@ -62,6 +67,8 @@ bundled with the extension. It fetches language files only from its own installe
 The popup contains links that act only when you click them:
 
 - **Configure** attempts to open your Chromium browser's extension-shortcuts page.
+- **Allow access** opens TurboWatch's page in your browser's extension settings, where you can turn
+  file access on or off. TurboWatch cannot change that setting itself.
 - **Support developer** opens `https://buymeacoffee.com/joelphilip5`. You can hide this link in
   TurboWatch's settings. Buy Me a Coffee receives the ordinary information your browser sends
   when you visit a website and applies its own privacy policy. TurboWatch does not attach your
@@ -69,12 +76,21 @@ The popup contains links that act only when you click them:
 
 Once you leave TurboWatch, the destination site or browser page is outside this policy.
 
+## The TurboWatch website
+
+The rest of this policy is about the extension. The website, `https://turbowatch.anyforge.app`, is
+separate: it is hosted by Cloudflare, which receives the ordinary information your browser sends
+when you visit any website, such as your IP address and browser type. Cloudflare also adds its Web
+Analytics script to the pages, which gives the developer visit counts and page-speed figures. The
+website has no account or sign-in. The extension does not send your settings or browsing activity
+to it. Cloudflare applies its own privacy policy.
+
 ## What TurboWatch does not do
 
 - No telemetry, analytics, crash reporting, advertising, or fingerprinting.
 - No developer-operated server, account, sign-in, or cross-device sync.
 - No sale, rental, or sharing of user data.
-- No browsing-history log and no storage of page paths, queries, titles, or visit times.
+- No browsing-history log and no storage of page paths, file names, queries, titles, or visit times.
 - No collection of page text, images, media, links, form contents, passwords, cookies, or site
   storage.
 - No remote code. All executable code is included in the published extension package.
@@ -85,9 +101,9 @@ Once you leave TurboWatch, the destination site or browser page is outside this 
 |---|---|
 | `storage` | Saves the settings listed above in local extension storage. |
 | Host access to `http://*/*` and `https://*/*` | Lets the video controller work on HTML5 video sites and in embedded frames. It is also what allows Chrome to provide a tab URL, which is reduced to a hostname for rule matching. |
+| Host access to `file:///*` | Lets the same controls work on videos you open from your computer. Chrome keeps this off until you turn on **Allow access to file URLs** for TurboWatch, and you can turn it off again at any time. |
 | `scripting` | Activates TurboWatch in eligible tabs that were already open when it was installed or updated. |
 | `webNavigation` | Lists frames in the active tab so the popup can ask each frame whether it contains a video. TurboWatch does not subscribe to, store, or transmit navigation events. |
-| `commands` | Registers user-configurable playback-speed shortcuts. |
 
 TurboWatch does not request the `tabs` permission. Broad HTTP/HTTPS host access is necessary for
 its disclosed purpose of controlling videos on sites chosen by the user; it is not used for
@@ -96,8 +112,8 @@ profiling or monitoring browsing.
 ## Retention and your choices
 
 Settings remain in `chrome.storage.local` until you change/reset them or uninstall TurboWatch.
-You can remove individual rules and blocked hosts, reset all settings with **Reset everything**
-on the popup's Settings tab, or uninstall the extension. The developer has no server-side copy and therefore cannot retrieve,
+You can remove individual rules and blocked hosts, turn off file access in Chrome's extension settings, reset all settings with **Reset everything**
+in the popup's Settings, or uninstall the extension. The developer has no server-side copy and therefore cannot retrieve,
 correct, export, or delete settings on your behalf. Exported backup files remain until you delete
 them yourself.
 
@@ -140,5 +156,5 @@ profiling, creditworthiness, or lending purposes.
 
 ## Contact and support
 
-For privacy questions or support, email [support@joelphilip.com](mailto:support@joelphilip.com)
+For privacy questions or support, email [support@anyforge.app](mailto:support@anyforge.app)
 or use the **Support** tab on TurboWatch's Chrome Web Store listing. Avoid posting sensitive information publicly.
